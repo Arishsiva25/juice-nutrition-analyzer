@@ -1,0 +1,30 @@
+import pandas as pd
+
+# Nutritional data for Mango vs Orange juice
+data = {
+    "Nutrient": ["Sugar (g)", "Carbohydrates (g)", "Sodium (mg)", "Protein (g)"],
+    "Mango Juice": [22, 25, 15, 0.5],
+    "Orange Juice": [18, 20, 12, 0.7]
+}
+
+# Creating DataFrame
+df = pd.DataFrame(data)
+
+# Analysis
+print("=== Juice Nutrition Analyzer ===\n")
+print(df)
+
+print("\n--- Healthier Option (Based on Lower Sugar & Sodium) ---")
+
+# Finding healthier option
+sugar_comparison = "Orange Juice" if df.loc[0, "Orange Juice"] < df.loc[0, "Mango Juice"] else "Mango Juice"
+sodium_comparison = "Orange Juice" if df.loc[2, "Orange Juice"] < df.loc[2, "Mango Juice"] else "Mango Juice"
+
+print(f"Lower Sugar: {sugar_comparison}")
+print(f"Lower Sodium: {sodium_comparison}")
+
+# Final Recommendation
+if sugar_comparison == "Orange Juice" and sodium_comparison == "Orange Juice":
+    print("\nOverall Healthier Option: Orange Juice 🟢")
+else:
+    print("\nOverall Healthier Option: Mango Juice 🟡")
